@@ -1,0 +1,182 @@
+:root {
+    --bg:       #0e1012;
+    --surface:  #1c2022;
+    --border:   #2a2e30;
+    --text:     #e8eaeb;
+    --muted:    #6b7275;
+    --accent-r: #d93849;
+    --accent-b: #16c5ea;
+    --radius:   8px;
+    --font:     'Courier New', Courier, monospace;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--accent-b);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────────── */
+.app-header {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+}
+
+.app-header h1 {
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    color: var(--accent-b);
+}
+
+/* ── Hamburger button ───────────────────────────────────────────────────────── */
+.hamburger {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+}
+
+.hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--text);
+    border-radius: 2px;
+    transition: background-color 0.2s;
+}
+
+.hamburger:hover span {
+    background-color: var(--accent-b);
+}
+
+/* ── Main content ───────────────────────────────────────────────────────────── */
+#appMain {
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ── Drawer (slide-in nav) ──────────────────────────────────────────────────── */
+.drawer {
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    position: fixed;
+    top: 0;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    width: 260px;
+    z-index: 300;
+}
+
+.drawer.is-open {
+    transform: translateX(0);
+}
+
+.drawer ul {
+    list-style: none;
+    padding: 1rem 0;
+}
+
+.drawer ul li a {
+    color: var(--text);
+    display: block;
+    padding: 0.75rem 1.25rem;
+    transition: background-color 0.15s;
+}
+
+.drawer ul li a:hover {
+    background-color: var(--border);
+    text-decoration: none;
+}
+
+/* ── Drawer overlay ─────────────────────────────────────────────────────────── */
+.drawer-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transition: opacity 0.25s ease;
+    z-index: 250;
+}
+
+.drawer-overlay.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ── Cards ──────────────────────────────────────────────────────────────────── */
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+}
+
+.card-title {
+    color: var(--accent-b);
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* ── Modal overlay ──────────────────────────────────────────────────────────── */
+.modal-overlay {
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 400;
+}
+
+.modal-overlay.is-hidden {
+    display: none;
+}

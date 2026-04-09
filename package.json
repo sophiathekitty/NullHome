@@ -1,0 +1,12 @@
+{
+    "scripts": {
+        "test": "jest",
+        "test:coverage": "jest --coverage",
+        "lint": "eslint public/js tests/js"
+    },
+    "devDependencies": {
+        "jest": "^29.0.0",
+        "jest-environment-jsdom": "^29.0.0",
+        "eslint": "^8.0.0"
+    }
+}

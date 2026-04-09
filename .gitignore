@@ -1,0 +1,8 @@
+/vendor/
+/node_modules/
+/coverage/
+config.php
+config.test.php
+.env
+*.log
+.DS_Store

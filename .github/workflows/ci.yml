@@ -1,0 +1,44 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  php-tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: nullhome_test
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.2', extensions: pdo, pdo_mysql }
+      - run: composer install --no-progress
+      - name: Write test config
+        run: |
+          cat > config.test.php << 'EOF'
+          <?php
+          define('DB_HOST',    '127.0.0.1');
+          define('DB_NAME',    'nullhome_test');
+          define('DB_USER',    'root');
+          define('DB_PASS',    'root');
+          define('DB_CHARSET', 'utf8mb4');
+          define('APP_ROOT',   __DIR__);
+          EOF
+      - run: ./vendor/bin/phpunit --testdox
+
+  js-tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:coverage

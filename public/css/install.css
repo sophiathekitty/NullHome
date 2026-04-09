@@ -1,0 +1,125 @@
+:root {
+    --bg:       #0e1012;
+    --surface:  #1c2022;
+    --border:   #2a2e30;
+    --text:     #e8eaeb;
+    --muted:    #6b7275;
+    --accent-r: #d93849;
+    --accent-b: #16c5ea;
+    --radius:   8px;
+    --font:     'Courier New', Courier, monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.install-wrapper {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: 480px;
+    padding: 2rem;
+    width: 100%;
+}
+
+.install-wrapper h1 {
+    color: var(--accent-b);
+    font-size: 1.25rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+}
+
+.install-errors {
+    background-color: rgba(217, 56, 73, 0.15);
+    border: 1px solid var(--accent-r);
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+}
+
+.install-errors ul {
+    list-style: none;
+    color: var(--accent-r);
+}
+
+.install-success {
+    color: var(--text);
+}
+
+.install-success p {
+    margin-bottom: 1rem;
+}
+
+.install-success ul {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+.install-success ul li {
+    border-bottom: 1px solid var(--border);
+    padding: 0.4rem 0;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    color: var(--muted);
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: 0.35rem;
+}
+
+.form-group input {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+}
+
+.form-group input:focus {
+    border-color: var(--accent-b);
+    outline: none;
+}
+
+.btn {
+    background-color: var(--accent-b);
+    border: none;
+    border-radius: var(--radius);
+    color: var(--bg);
+    cursor: pointer;
+    display: inline-block;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0.6rem 1.5rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+    text-decoration: none;
+}
